@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intranet - ระบบสารสนเทศภายในองค์กร</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 2.5em;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .navigation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .nav-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .nav-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .nav-card.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .nav-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .nav-desc {
+            font-size: 0.95em;
+            opacity: 0.8;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+        }
+
+        .card-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-date {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-content {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .manual-list {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .manual-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.3s;
+        }
+
+        .manual-item:hover {
+            background: #f8f9ff;
+        }
+
+        .manual-item:last-child {
+            border-bottom: none;
+        }
+
+        .manual-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .manual-icon {
+            font-size: 2.5em;
+            color: #667eea;
+        }
+
+        .manual-details h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .manual-details p {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-icon {
+            font-size: 4em;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-title {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            font-size: 3em;
+            padding: 15px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .stat-info h3 {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            margin: 40px auto;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navigation {
+                grid-template-columns: 1fr;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo h1 {
+                font-size: 1.3em;
+            }
+
+            .section-title {
+                font-size: 1.5em;
+            }
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8eaf6;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🏥</span>
+                <div>
+                    <h1>Intranet Portal</h1>
+                    <p style="font-size: 0.9em; opacity: 0.9;">ระบบสารสนเทศ EHP CIS</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <span style="font-size: 1.8em;">👤</span>
+                <div>
+                    <div style="font-weight: 600;">สวัสดี, ผู้ใช้งาน</div>
+                    <div style="font-size: 0.85em; opacity: 0.9;">แผนก IT</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Navigation Cards -->
+        <div class="navigation">
+            <div class="nav-card active" onclick="showSection('updates')">
+                <span class="nav-icon">🆕</span>
+                <div class="nav-title">Update ใหม่</div>
+                <div class="nav-desc">ข้อมูลอัพเดทล่าสุด</div>
+            </div>
+            <div class="nav-card" onclick="showSection('manual')">
+                <span class="nav-icon">📚</span>
+                <div class="nav-title">คู่มือใช้งาน EHP CIS</div>
+                <div class="nav-desc">เอกสารคู่มือการใช้งาน</div>
+            </div>
+            <div class="nav-card" onclick="showSection('videos')">
+                <span class="nav-icon">🎬</span>
+                <div class="nav-title">วิดีโอสาธิต</div>
+                <div class="nav-desc">วิดีโอสอนการใช้งาน</div>
+            </div>
+            <div class="nav-card" onclick="showSection('news')">
+                <span class="nav-icon">📢</span>
+                <div class="nav-title">ประกาศข่าวสาร</div>
+                <div class="nav-desc">ข่าวประกาศต่างๆ</div>
+            </div>
+        </div>
+
+        <!-- Section 1: Updates -->
+        <div id="updates" class="content-section active">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>🆕</span>
+                    <span>Update ใหม่</span>
+                </div>
+                <div class="section-subtitle">ข้อมูลและการอัพเดทล่าสุดของระบบ</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Updates ทั้งหมด</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔄</div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Updates ใหม่สัปดาห์นี้</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-info">
+                        <h3>v2.5.3</h3>
+                        <p>เวอร์ชั่นปัจจุบัน</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">Version 2.5.3</div>
+                        <div class="card-title">อัพเดทระบบใหญ่ครั้งล่าสุด</div>
+                        <div class="card-date">📅 12 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            ✅ เพิ่มฟีเจอร์การค้นหาผู้ป่วยแบบ Real-time<br>
+                            ✅ ปรับปรุงระบบ Dashboard ให้เร็วขึ้น 40%<br>
+                            ✅ แก้ไขปัญหาการแสดงผลรายงาน<br>
+                            ✅ เพิ่มระบบ Backup อัตโนมัติ
+                        </div>
+                        <div class="card-footer">
+                            <span>🔧 แผนก IT</span>
+                            <span>👁️ 1,234 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">Hotfix 2.5.2</div>
+                        <div class="card-title">แก้ไขปัญหาด่วน</div>
+                        <div class="card-date">📅 8 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            🔧 แก้ไขปัญหาระบบ Login timeout<br>
+                            🔧 ปรับปรุงความเร็วในการโหลดข้อมูล<br>
+                            🔧 แก้ไขข้อผิดพลาดในการพิมพ์เอกสาร
+                        </div>
+                        <div class="card-footer">
+                            <span>🔧 Support Team</span>
+                            <span>👁️ 892 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">Security Update</div>
+                        <div class="card-title">อัพเดทความปลอดภัย</div>
+                        <div class="card-date">📅 5 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            🔒 เพิ่มระบบ Two-Factor Authentication<br>
+                            🔒 ปรับปรุงการเข้ารหัสข้อมูล<br>
+                            🔒 อัพเดท SSL Certificate<br>
+                            🔒 เพิ่มระบบตรวจจับการเข้าถึงผิดปกติ
+                        </div>
+                        <div class="card-footer">
+                            <span>🔒 Security Team</span>
+                            <span>👁️ 756 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Manual -->
+        <div id="manual" class="content-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>📚</span>
+                    <span>คู่มือการใช้งานระบบ EHP CIS</span>
+                </div>
+                <div class="section-subtitle">เอกสารคู่มือและแนวทางการใช้งานระบบ</div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="🔍 ค้นหาคู่มือที่ต้องการ..." id="manualSearch">
+            </div>
+
+            <div class="manual-list" id="manualList">
+                <div class="manual-item">
+                    <div class="manual-info">
+                        <div class="manual-icon">📘</div>
+                        <div class="manual-details">
+                            <h3>คู่มือการใช้งานเบื้องต้น</h3>
+                            <p>สำหรับผู้ใช้งานทั่วไป | PDF 5.2 MB | อัพเดท: 1 พ.ย. 2568</p>
+                            <div style="margin-top: 8px;">
+                                <span class="tag">เบื้องต้น</span>
+                                <span class="tag">ผู้ใช้ทั่วไป</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadManual('basic')">
+                        📥 ดาวน์โหลด
+                    </button>
+                </div>
+
+                <div class="manual-item">
+                    <div class="manual-info">
+                        <div class="manual-icon">📗</div>
+                        <div class="manual-details">
+                            <h3>คู่มือการบันทึกข้อมูลผู้ป่วย</h3>
+                            <p>สำหรับเจ้าหน้าที่ผู้ป่วย | PDF 8.7 MB | อัพเดท: 5 พ.ย. 2568</p>
+                            <div style="margin-top: 8px;">
+                                <span class="tag">ผู้ป่วย</span>
+                                <span class="tag">OPD</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadManual('patient')">
+                        📥 ดาวน์โหลด
+                    </button>
+                </div>
+
+                <div class="manual-item">
+                    <div class="manual-info">
+                        <div class="manual-icon">📙</div>
+                        <div class="manual-details">
+                            <h3>คู่มือระบบการเงินและการชำระเงิน</h3>
+                            <p>สำหรับแผนกการเงิน | PDF 6.4 MB | อัพเดท: 10 พ.ย. 2568</p>
+                            <div style="margin-top: 8px;">
+                                <span class="tag">การเงิน</span>
+                                <span class="tag">Billing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadManual('finance')">
+                        📥 ดาวน์โหลด
+                    </button>
+                </div>
+
+                <div class="manual-item">
+                    <div class="manual-info">
+                        <div class="manual-icon">📕</div>
+                        <div class="manual-details">
+                            <h3>คู่มือระบบคลังยาและเวชภัณฑ์</h3>
+                            <p>สำหรับเภสัชกร | PDF 7.1 MB | อัพเดท: 8 พ.ย. 2568</p>
+                            <div style="margin-top: 8px;">
+                                <span class="tag">คลังยา</span>
+                                <span class="tag">เภสัชกรรม</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadManual('pharmacy')">
+                        📥 ดาวน์โหลด
+                    </button>
+                </div>
+
+                <div class="manual-item">
+                    <div class="manual-info">
+                        <div class="manual-icon">📔</div>
+                        <div class="manual-details">
+                            <h3>คู่มือการจัดการรายงาน</h3>
+                            <p>สำหรับผู้บริหาร | PDF 4.8 MB | อัพเดท: 12 พ.ย. 2568</p>
+                            <div style="margin-top: 8px;">
+                                <span class="tag">รายงาน</span>
+                                <span class="tag">ผู้บริหาร</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadManual('reports')">
+                        📥 ดาวน์โหลด
+                    </button>
+                </div>
+
+                <div class="manual-item">
+                    <div class="manual-info">
+                        <div class="manual-icon">🔧</div>
+                        <div class="manual-details">
+                            <h3>คู่มือการแก้ไขปัญหาเบื้องต้น</h3>
+                            <p>Troubleshooting Guide | PDF 3.5 MB | อัพเดท: 7 พ.ย. 2568</p>
+                            <div style="margin-top: 8px;">
+                                <span class="tag">แก้ปัญหา</span>
+                                <span class="tag">IT Support</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadManual('troubleshoot')">
+                        📥 ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Videos -->
+        <div id="videos" class="content-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>🎬</span>
+                    <span>วิดีโอสาธิตการใช้งาน</span>
+                </div>
+                <div class="section-subtitle">คลิปวิดีโอแนะนำและสอนการใช้งานระบบ</div>
+            </div>
+
+            <div class="content-grid">
+                <div class="video-card" onclick="playVideo('intro')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">แนะนำระบบ EHP CIS เบื้องต้น</div>
+                        <div class="video-meta">
+                            <span>⏱️ 15:30</span>
+                            <span>👁️ 2,456 ครั้ง</span>
+                            <span>📅 10 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="playVideo('login')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">วิธีการ Login และตั้งค่าบัญชี</div>
+                        <div class="video-meta">
+                            <span>⏱️ 8:45</span>
+                            <span>👁️ 1,892 ครั้ง</span>
+                            <span>📅 9 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="playVideo('patient')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">การบันทึกข้อมูลผู้ป่วยใหม่</div>
+                        <div class="video-meta">
+                            <span>⏱️ 22:15</span>
+                            <span>👁️ 3,124 ครั้ง</span>
+                            <span>📅 8 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="playVideo('opd')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">การใช้งานระบบ OPD</div>
+                        <div class="video-meta">
+                            <span>⏱️ 18:30</span>
+                            <span>👁️ 2,678 ครั้ง</span>
+                            <span>📅 7 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="playVideo('billing')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">ระบบการเงินและการออกใบเสร็จ</div>
+                        <div class="video-meta">
+                            <span>⏱️ 25:20</span>
+                            <span>👁️ 1,456 ครั้ง</span>
+                            <span>📅 6 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="playVideo('pharmacy')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">การจัดการคลังยาและเวชภัณฑ์</div>
+                        <div class="video-meta">
+                            <span>⏱️ 30:45</span>
+                            <span>👁️ 1,789 ครั้ง</span>
+                            <span>📅 5 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="playVideo('reports')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">การสร้างและดูรายงานต่างๆ</div>
+                        <div class="video-meta">
+                            <span>⏱️ 20:10</span>
+                            <span>👁️ 2,234 ครั้ง</span>
+                            <span>📅 4 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="playVideo('backup')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">การสำรองข้อมูลและความปลอดภัย</div>
+                        <div class="video-meta">
+                            <span>⏱️ 12:40</span>
+                            <span>👁️ 987 ครั้ง</span>
+                            <span>📅 3 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" onclick="playVideo('tips')">
+                    <div class="video-thumbnail">
+                        <div class="play-icon">▶️</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">Tips & Tricks การใช้งานอย่างมืออาชีพ</div>
+                        <div class="video-meta">
+                            <span>⏱️ 16:55</span>
+                            <span>👁️ 1,567 ครั้ง</span>
+                            <span>📅 2 พ.ย. 2568</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: News -->
+        <div id="news" class="content-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>📢</span>
+                    <span>ประกาศข่าวสารต่างๆ</span>
+                </div>
+                <div class="section-subtitle">ข่าวประกาศและข้อมูลสำคัญ</div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">ประกาศสำคัญ</div>
+                        <div class="card-title">ปิดระบบเพื่อ Maintenance</div>
+                        <div class="card-date">📅 12 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            แจ้งปิดระบบ EHP CIS ชั่วคราวเพื่อทำการบำรุงรักษาและอัพเกรดระบบ ในวันเสาร์ที่ 16 พฤศจิกายน 2568 เวลา 22:00 - 02:00 น. กรุณาวางแผนการใช้งานให้เหมาะสม ขออภัยในความไม่สะดวก
+                        </div>
+                        <div class="card-footer">
+                            <span>🔧 ฝ่าย IT</span>
+                            <span>👁️ 1,456 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">การอบรม</div>
+                        <div class="card-title">อบรมการใช้งานระบบใหม่</div>
+                        <div class="card-date">📅 11 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            เชิญเข้าร่วมการอบรมการใช้งานฟีเจอร์ใหม่ของระบบ EHP CIS Version 2.5.3 ในวันศุกร์ที่ 22 พฤศจิกายน 2568 เวลา 13:00-16:00 น. ณ ห้องประชุม กรุณาลงทะเบียนภายในวันที่ 18 พฤศจิกายน
+                        </div>
+                        <div class="card-footer">
+                            <span>👥 ฝ่ายพัฒนาบุคลากร</span>
+                            <span>👁️ 892 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">ข่าวสาร</div>
+                        <div class="card-title">เพิ่มฟีเจอร์ใหม่ในระบบ</div>
+                        <div class="card-date">📅 10 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            ระบบได้เพิ่มฟีเจอร์การค้นหาผู้ป่วยแบบ Real-time Search ที่ช่วยให้การค้นหาข้อมูลเร็วและแม่นยำยิ่งขึ้น พร้อมระบบแจ้งเตือนอัตโนมัติสำหรับนัดหมายผู้ป่วย
+                        </div>
+                        <div class="card-footer">
+                            <span>💡 ทีมพัฒนาระบบ</span>
+                            <span>👁️ 756 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">นโยบาย</div>
+                        <div class="card-title">นโยบายการใช้งานระบบ</div>
+                        <div class="card-date">📅 8 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            ขอความร่วมมือในการปฏิบัติตามนโยบายการใช้งานระบบ EHP CIS โดยเฉพาะการรักษาความปลอดภัยของข้อมูลผู้ป่วย การใช้รหัสผ่านที่แข็งแรง และการ Logout ทุกครั้งเมื่อใช้งานเสร็จ
+                        </div>
+                        <div class="card-footer">
+                            <span>🔒 ฝ่ายรักษาความปลอดภัย</span>
+                            <span>👁️ 623 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">แจ้งเตือน</div>
+                        <div class="card-title">Update Security Patch</div>
+                        <div class="card-date">📅 5 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            ระบบได้ทำการอัพเดท Security Patch เพื่อปิดช่องโหว่ด้านความปลอดภัยที่พบในเวอร์ชั่นก่อนหน้า ผู้ใช้งานทุกท่านต้องเปลี่ยนรหัสผ่านในครั้งแรกที่ Login เข้าระบบ
+                        </div>
+                        <div class="card-footer">
+                            <span>🔐 ทีม Security</span>
+                            <span>👁️ 1,123 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div class="card-badge">กิจกรรม</div>
+                        <div class="card-title">แข่งขันทักษะการใช้งานระบบ</div>
+                        <div class="card-date">📅 3 พฤศจิกายน 2568</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-content">
+                            จัดกิจกรรมแข่งขันทักษะการใช้งานระบบ EHP CIS ระหว่างแผนกต่างๆ เพื่อส่งเสริมการเรียนรู้และพัฒนาทักษะ มีรางวัลมากมายรอให้ผู้ชนะ ลงทะเบียนได้ตั้งแต่บัดนี้
+                        </div>
+                        <div class="card-footer">
+                            <span>🏆 ฝ่ายกิจกรรม</span>
+                            <span>👁️ 945 ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeVideoModal()">&times;</span>
+            <div id="videoContent"></div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav cards
+            document.querySelectorAll('.nav-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.target.closest('.nav-card').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function downloadManual(type) {
+            const manualNames = {
+                'basic': 'คู่มือการใช้งานเบื้องต้น',
+                'patient': 'คู่มือการบันทึกข้อมูลผู้ป่วย',
+                'finance': 'คู่มือระบบการเงินและการชำระเงิน',
+                'pharmacy': 'คู่มือระบบคลังยาและเวชภัณฑ์',
+                'reports': 'คู่มือการจัดการรายงาน',
+                'troubleshoot': 'คู่มือการแก้ไขปัญหาเบื้องต้น'
+            };
+            
+            alert(`กำลังดาวน์โหลด: ${manualNames[type]}\n\nไฟล์จะถูกบันทึกในโฟลเดอร์ Downloads ของคุณ ✅`);
+        }
+
+        function playVideo(videoId) {
+            const videoTitles = {
+                'intro': 'แนะนำระบบ EHP CIS เบื้องต้น',
+                'login': 'วิธีการ Login และตั้งค่าบัญชี',
+                'patient': 'การบันทึกข้อมูลผู้ป่วยใหม่',
+                'opd': 'การใช้งานระบบ OPD',
+                'billing': 'ระบบการเงินและการออกใบเสร็จ',
+                'pharmacy': 'การจัดการคลังยาและเวชภัณฑ์',
+                'reports': 'การสร้างและดูรายงานต่างๆ',
+                'backup': 'การสำรองข้อมูลและความปลอดภัย',
+                'tips': 'Tips & Tricks การใช้งานอย่างมืออาชีพ'
+            };
+            
+            const content = `
+                <h2 style="color: #667eea; margin-bottom: 20px;">🎬 ${videoTitles[videoId]}</h2>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                            height: 400px; 
+                            border-radius: 15px; 
+                            display: flex; 
+                            align-items: center; 
+                            justify-content: center;
+                            margin-bottom: 20px;">
+                    <div style="text-align: center; color: white;">
+                        <div style="font-size: 5em; margin-bottom: 20px;">▶️</div>
+                        <p style="font-size: 1.2em;">Video Player Placeholder</p>
+                        <p style="opacity: 0.8; margin-top: 10px;">ในระบบจริงจะแสดงวิดีโอที่นี่</p>
+                    </div>
+                </div>
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #333; margin-bottom: 10px;">📝 เกี่ยวกับวิดีโอนี้</h3>
+                    <p style="color: #666; line-height: 1.6;">
+                        วิดีโอสาธิตการใช้งานระบบ EHP CIS แบบละเอียด 
+                        เหมาะสำหรับผู้ใช้งานทุกระดับ จากเบื้องต้นจนถึงขั้นสูง
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('videoContent').innerHTML = content;
+            document.getElementById('videoModal').style.display = 'block';
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModal').style.display = 'none';
+        }
+
+        // Search functionality for manuals
+        document.getElementById('manualSearch')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('.manual-item');
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target === modal) {
+                closeVideoModal();
+            }
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
